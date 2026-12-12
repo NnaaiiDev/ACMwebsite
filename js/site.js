@@ -159,7 +159,7 @@ const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       <path d="${front ? nearArc(o) : farArc(o)}" fill="none" stroke="rgba(201,162,74,${front ? .75 : .45})" stroke-width="${front ? .45 : .35}" ${front ? "" : 'stroke-dasharray="1.4 1.2"'} stroke-linecap="round"/>
     </g>`).join("");
     const parts = PARTS.map(p => particle(p.kind)).join("");
-    return `<svg class="atom atom-${front ? "front" : "back"}" viewBox="-50 -50 100 100" aria-hidden="true">${defs}${lines}${parts}</svg>`;
+    return `<svg class="atom atom-${front ? "front" : "back"}" viewBox="-75 -75 150 150" aria-hidden="true">${defs}${lines}${parts}</svg>`;
   };
   const atoms = [];
   document.querySelectorAll(".seal-orbit").forEach((so, n) => {
