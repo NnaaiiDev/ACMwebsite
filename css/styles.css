@@ -197,6 +197,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .logos { display: grid; grid-template-columns: repeat(8, 1fr); gap: 20px; align-items: center; }
 .logos img { background: #fff; border-radius: var(--radius); padding: 14px; filter: grayscale(1); opacity: .8; transition: .3s; }
 .logos img:hover { filter: none; opacity: 1; }
+/* license & affiliation cards */
+.aff-row { display: grid; grid-template-columns: repeat(4, minmax(0, 260px)); justify-content: center; gap: 24px; }
+.aff { margin: 0; text-align: center; padding: 26px 20px 22px; background: var(--surface); border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(0,0,0,.06); transition: transform .35s, box-shadow .35s; }
+.aff:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(201,162,74,.55), 0 20px 40px rgba(0,0,0,.1); }
+.aff img { width: 128px; height: 128px; object-fit: contain; margin: 0 auto 16px; padding: 10px; background: #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(201,162,74,.35); }
+.aff figcaption { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--title); }
+.aff figcaption span { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gold-text); }
+@media (max-width: 1100px) { .aff-row { grid-template-columns: repeat(2, minmax(0, 300px)); } }
+@media (max-width: 600px) { .aff-row { grid-template-columns: minmax(0, 320px); } }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--dark); color: #a3afb4; }
