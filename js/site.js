@@ -6,7 +6,7 @@ const SITE = {
   name:     "Engr. Anthony C. Mendoza, PECE",
   phone:    "+63 (969) 477-0503",
   email:    "acmendoza1975@gmail.com",
-  website:  "www.acmendoza1975.com",
+  website:  "acmpece.com",
   address:  "Landmark Subdivision, Barangay Parian, Calamba City, Laguna",
   city:     "Calamba City, Laguna",
   facebook: "",   // paste your Facebook page URL here (icon is hidden while empty)
