@@ -117,6 +117,85 @@ window.addEventListener("scroll", () => {
 
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- atom: 2 protons (red, +) and 2 electrons (blue, -) on two crossing orbits ----------
+   Each orbit is a long, narrow ellipse; the two cross in an X over the seal. Orbits and particles
+   are drawn in two layers, one BEHIND the seal (far half) and one IN FRONT (near half), so they
+   weave over and under the seal. */
+(function () {
+  const ORBITS = [
+    { rot: 33,  rx: 58, ry: 10, dur: 8 },
+    { rot: -50, rx: 58, ry: 10, dur: 10.5 }
+  ];
+  const PARTS = [
+    { kind: "p", o: ORBITS[0], phase: 0 },
+    { kind: "e", o: ORBITS[0], phase: Math.PI },
+    { kind: "e", o: ORBITS[1], phase: Math.PI / 2 },
+    { kind: "p", o: ORBITS[1], phase: -Math.PI / 2 }
+  ];
+  const nearArc = o => `M${o.rx},0 A${o.rx},${o.ry} 0 0,1 ${-o.rx},0`;   // lower half = towards the viewer
+  const farArc  = o => `M${-o.rx},0 A${o.rx},${o.ry} 0 0,1 ${o.rx},0`;   // upper half = behind the seal
+  const SIZE = 0.75;   // particle size (1 = original)
+  const particle = kind => {
+    const p = kind === "p";
+    const sign = p ? "M-1.3,0H1.3M0,-1.3V1.3" : "M-1.3,0H1.3";
+    // SIZE scales the whole particle (sphere, glow, highlight and sign) together
+    return `<g class="atom-p" opacity="0"><g transform="scale(${SIZE})">
+      <circle r="6" fill="${p ? "rgba(235,70,60,.2)" : "rgba(70,150,235,.22)"}"/>
+      <circle r="3.3" fill="url(#${p ? "atP" : "atE"})" stroke="${p ? "rgba(90,10,10,.6)" : "rgba(10,40,90,.6)"}" stroke-width=".2"/>
+      <ellipse cx="-1.15" cy="-1.4" rx="1.05" ry=".6" fill="rgba(255,255,255,.55)" transform="rotate(-30 -1.15 -1.4)"/>
+      <path d="${sign}" stroke="#fff" stroke-width=".6" stroke-linecap="round"/>
+    </g></g>`;
+  };
+  const DEFS = `<defs>
+      <radialGradient id="atP" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2c8"/><stop offset=".3" stop-color="#f0574a"/><stop offset=".7" stop-color="#b3221a"/><stop offset="1" stop-color="#4f0907"/></radialGradient>
+      <radialGradient id="atE" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#d6ecff"/><stop offset=".3" stop-color="#4fa3f0"/><stop offset=".7" stop-color="#1d5fb8"/><stop offset="1" stop-color="#0a2652"/></radialGradient>
+    </defs>`;
+  let defsDone = false;
+  const layer = front => {
+    const defs = defsDone ? "" : (defsDone = true, DEFS);   // gradients defined once per page
+    // each orbit is shifted by -ry in its own frame so its FRONT half passes through the seal's centre
+    // (that way the two orbits visibly cross in the middle of the logo)
+    const lines = ORBITS.map(o => `<g transform="rotate(${o.rot}) translate(0 ${-o.ry})">
+      <path d="${front ? nearArc(o) : farArc(o)}" fill="none" stroke="rgba(201,162,74,${front ? .75 : .45})" stroke-width="${front ? .45 : .35}" ${front ? "" : 'stroke-dasharray="1.4 1.2"'} stroke-linecap="round"/>
+    </g>`).join("");
+    const parts = PARTS.map(p => particle(p.kind)).join("");
+    return `<svg class="atom atom-${front ? "front" : "back"}" viewBox="-50 -50 100 100" aria-hidden="true">${defs}${lines}${parts}</svg>`;
+  };
+  const atoms = [];
+  document.querySelectorAll(".seal-orbit").forEach((so, n) => {
+    const core = so.querySelector(".seal-core");
+    if (!core) return;
+    core.insertAdjacentHTML("beforebegin", layer(false));
+    core.insertAdjacentHTML("afterend", layer(true));
+    // restart the seal's float so it runs in lock-step with the orbit layers' float
+    core.style.animation = "none"; void core.offsetWidth; core.style.animation = "";
+    const back = so.querySelectorAll(".atom-back .atom-p"), front = so.querySelectorAll(".atom-front .atom-p");
+    const a = { so, back, front, visible: true };
+    atoms.push(a);
+    if ("IntersectionObserver" in window) new IntersectionObserver(e => { a.visible = e[0].isIntersecting; }).observe(so);
+  });
+  if (!atoms.length) return;
+  const place = (a, t) => {
+    PARTS.forEach((p, i) => {
+      const th = (t / p.o.dur) * Math.PI * 2 + p.phase;
+      const lx = p.o.rx * Math.cos(th), ly = p.o.ry * Math.sin(th) - p.o.ry;   // same -ry shift as the orbit lines
+      const r = p.o.rot * Math.PI / 180;
+      const x = lx * Math.cos(r) - ly * Math.sin(r), y = lx * Math.sin(r) + ly * Math.cos(r);
+      const near = Math.sin(th) > 0;                // lower half of the tilted orbit = towards the viewer
+      const s = (1 + .22 * Math.sin(th)).toFixed(3);
+      const tf = `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s})`;
+      a.front[i].setAttribute("transform", tf); a.front[i].setAttribute("opacity", near ? 1 : 0);
+      a.back[i].setAttribute("transform", tf);  a.back[i].setAttribute("opacity", near ? 0 : .85);    });
+  };
+  if (REDUCED) { atoms.forEach(a => place(a, 1.2)); return; }
+  const tick = now => {
+    const t = now / 1000;
+    atoms.forEach(a => { if (a.visible) place(a, t); });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+
 /* ---------- profile photo: fall back to the animated seal if profile.jpg is missing ---------- */
 document.querySelectorAll(".profile-img").forEach(img => {
   const fail = () => img.closest(".photo-or-seal")?.classList.add("no-photo");
