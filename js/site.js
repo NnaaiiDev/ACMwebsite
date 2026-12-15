@@ -331,10 +331,13 @@ document.querySelectorAll(".hero, .breadcrumb").forEach(host => {
   loop();
 });
 
-/* ---------- contact form: opens the visitor's email app with the message filled in ---------- */
+/* ---------- contact form: sends through Web3Forms ----------
+   Messages go to the inbox registered for this key at web3forms.com,
+   NOT to SITE.email. The key is public by design. */
+const FORM_KEY = "8b86e30f-6a3a-42e9-940a-a599fb010981";
 const form = document.getElementById("contact-form");
 if (form) {
-  form.addEventListener("submit", e => {
+  form.addEventListener("submit", async e => {
     e.preventDefault();
     const status = form.querySelector(".form-status");
     if (!form.checkValidity()) {
@@ -345,17 +348,30 @@ if (form) {
     }
     const d = Object.fromEntries(new FormData(form));
     const subject = `Appointment request: ${d.service} – ${d.name}`;
-    const body = [
-      `Name: ${d.name}`,
-      `Email: ${d.email}`,
-      `Phone: ${d.phone || "-"}`,
-      `Service: ${d.service}`,
-      `Project location: ${d.location || "-"}`,
-      "",
-      d.message
-    ].join("\n");
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = `Your email app should open now. If it doesn't, email us at ${SITE.email} or call ${SITE.phone}.`;
-    status.className = "form-status ok";
+    const btn = form.querySelector("button[type=submit]");
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    status.textContent = "";
+    status.className = "form-status";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ access_key: FORM_KEY, from_name: "ACM Consultancy website", subject, ...d })
+      });
+      const out = await res.json();
+      if (!res.ok || !out.success) throw new Error(out.message || "HTTP " + res.status);
+      form.reset();
+      status.textContent = "Message sent. Thank you! We'll get back to you soon.";
+      status.className = "form-status ok";
+    } catch (err) {
+      console.error("Contact form:", err);
+      status.textContent = `Sorry, your message wasn't sent. Please try again, email us at ${SITE.email} or call ${SITE.phone}.`;
+      status.className = "form-status error";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
   });
 }

@@ -111,11 +111,11 @@
       <div class="form-box reveal">
         <span class="eyebrow">Book an Appointment</span>
         <h2>Send Us a Message</h2>
-        <p>Fill in the form and it will open your email app with the message ready to send.</p>
-        <!-- This form sends through the visitor's email app (no server needed).
-             To receive messages directly instead, connect a form service such as Formspree
-             and set the form's action to its URL. -->
+        <p>Fill in the form and we'll get back to you by email or phone.</p>
+        <!-- Sends through Web3Forms. The access key is FORM_KEY in js/site.js.
+             "botcheck" is a hidden spam trap: people never see it, bots tick it. -->
         <form id="contact-form" class="contact-form" novalidate>
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
           <div class="field-row">
             <label>Full name<input name="name" type="text" required autocomplete="name"></label>
             <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
@@ -209,6 +209,6 @@
 </footer>
 
 <a href="#" class="to-top" aria-label="Back to top"><i class="ic" data-icon="arrowUp"></i></a>
-<script src="js/site.js?v=20261212"></script>
+<script src="js/site.js?v=20261216"></script>
 </body>
 </html>
