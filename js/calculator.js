@@ -120,10 +120,6 @@ const SYSTEMS = {
     { id: "H.11", name: "Maintenance & Repair Permit Renewal", unit: "years", each: 20000 }
   ],
   "Other Services": [
-    { id: "I.1", name: "Coast Watch Station / Vessel Tracking", unit: "stations", each: 30000 },
-    { id: "I.2", name: "PCAB Technical Employee", unit: "months", each: 50000 },
-    { id: "I.3", name: "Bidding – Minimum Acceptance Fee", unit: "bids", each: 5000 },
-    { id: "I.4", name: "Site Visit", unit: "visits", each: 1500, note: "Excludes transportation and accommodation." },
     { id: "I.5", name: "Retainership (per month)", unit: "stations", each: 30000, note: "Amount shown is for one month." },
     { id: "I.6", name: "PEZA Certificate of Safety and Reliability", unit: "lots", each: 30000 }
   ]
