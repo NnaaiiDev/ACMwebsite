@@ -5,7 +5,7 @@
 const SITE = {
   name:     "Engr. Anthony C. Mendoza, PECE",
   phone:    "+63 (969) 477-0503",
-  email:    "acmendoza1975@gmail.com",
+  email:    "ianjamessmendoza@gmail.com",
   website:  "acmpece.com",
   address:  "Landmark Subdivision, Barangay Parian, Calamba City, Laguna",
   city:     "Calamba City, Laguna",
