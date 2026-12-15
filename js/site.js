@@ -341,7 +341,7 @@ if (form) {
     e.preventDefault();
     const status = form.querySelector(".form-status");
     if (!form.checkValidity()) {
-      status.textContent = "Please fill in your name, a valid email and a message.";
+      status.textContent = "Please fill in the required fields, including a valid email.";
       status.className = "form-status error";
       form.reportValidity();
       return;
