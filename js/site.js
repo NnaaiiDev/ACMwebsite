@@ -5,7 +5,7 @@
 const SITE = {
   name:     "Engr. Anthony C. Mendoza, PECE",
   phone:    "+63 (969) 477-0503",
-  email:    "ianjamessmendoza@gmail.com",
+  email:    "acmendoza1975@gmail.com",
   website:  "acmpece.com",
   address:  "Landmark Subdivision, Barangay Parian, Calamba City, Laguna",
   city:     "Calamba City, Laguna",
@@ -334,7 +334,7 @@ document.querySelectorAll(".hero, .breadcrumb").forEach(host => {
 /* ---------- contact form: sends through Web3Forms ----------
    Messages go to the inbox registered for this key at web3forms.com,
    NOT to SITE.email. The key is public by design. */
-const FORM_KEY = "8b86e30f-6a3a-42e9-940a-a599fb010981";
+const FORM_KEY = "82b24b93-e088-4265-8ed8-1280360d5baf";
 const form = document.getElementById("contact-form");
 if (form) {
   form.addEventListener("submit", async e => {
