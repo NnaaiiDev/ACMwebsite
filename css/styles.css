@@ -575,3 +575,36 @@ body { animation: pagein .6s ease both; }
 .calc-request { margin-top: 40px; }
 :root[data-theme="dark"] .form-status.error { color: #ff9a90; }
 @media (max-width: 700px) { .calc-result { padding: 30px 22px; } }
+
+/* =========================================================
+   ELECTRONICS ENGINEERING LAW PAGE
+   ========================================================= */
+.text-link { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.law-points { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.law-point { display: flex; gap: 22px; padding: 30px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.law-point .svc-icon { flex: none; }
+.law-point h3 { margin-bottom: 6px; }
+.law-point p { margin-bottom: 10px; font-size: 15px; }
+.law-point a { color: var(--teal); font-weight: 700; font-size: 14px; }
+.law-text { max-width: 960px; }
+.law-article { background: var(--surface); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 14px; }
+.law-article summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 26px; cursor: pointer; color: var(--title); font-weight: 600; list-style: none; }
+.law-article summary::-webkit-details-marker { display: none; }
+.law-article summary b { display: block; color: var(--gold-text); font-size: 13px; }
+.law-article summary small { flex: none; font-weight: 400; color: var(--body); }
+.law-article summary small::after { content: "+"; display: inline-block; width: 14px; margin-left: 12px; color: var(--gold-text); font-size: 20px; font-weight: 700; vertical-align: -2px; text-align: center; }
+.law-article[open] summary small::after { content: "–"; }
+.law-article[open] summary { border-bottom: 1px solid var(--line); }
+.law-body { padding: 26px; font-size: 15px; }
+/* 200px: the header shrinks by 87px when it sticks, which shifts the page during the jump */
+.law-body h3 { font-size: 17px; margin: 28px 0 8px; scroll-margin-top: 200px; }
+.law-body h3:first-child { margin-top: 0; }
+.law-item { padding-left: 20px; }
+.law-sub { padding-left: 44px; }
+.law-note { margin: 26px 0 0; font-size: 13px; }
+@media (max-width: 800px) { .law-points { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .law-point { flex-direction: column; gap: 14px; padding: 24px 20px; }
+  .law-article summary, .law-body { padding: 18px; }
+  .law-article summary { gap: 12px; }
+}
